@@ -1,0 +1,38 @@
+<nav [class.scrolled]="isScrolled()">
+  <div class="nav-inner container">
+    <a class="logo" (click)="scrollTo('inicio')" role="button">
+      <span class="logo-icon">🐾</span>
+      <span class="logo-text">Blue Pet</span>
+    </a>
+
+    <ul class="nav-links" [class.open]="isMobileMenuOpen()">
+      @for (link of navLinks; track link.target) {
+        <li><a (click)="scrollTo(link.target)">{{ link.label }}</a></li>
+      }
+    </ul>
+
+    <button class="btn btn-primary nav-cta" (click)="scrollTo('contacto')">
+      Solicitar demo
+    </button>
+
+    <button class="hamburger" [class.active]="isMobileMenuOpen()" (click)="toggleMobile()" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  @if (isMobileMenuOpen()) {
+    <div class="mobile-overlay" (click)="toggleMobile()"></div>
+    <div class="mobile-menu">
+      <ul>
+        @for (link of navLinks; track link.target) {
+          <li><a (click)="scrollTo(link.target)">{{ link.label }}</a></li>
+        }
+      </ul>
+      <button class="btn btn-primary" (click)="scrollTo('contacto')" style="width:100%;justify-content:center;">
+        Solicitar demo
+      </button>
+    </div>
+  }
+</nav>

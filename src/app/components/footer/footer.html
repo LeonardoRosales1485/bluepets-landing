@@ -1,0 +1,35 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="logo-icon">🐾</span>
+          <span class="logo-text">Blue Pet</span>
+        </div>
+        <p class="footer-tagline">Porque tu mascota merece lo mejor</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Enlaces</h4>
+        <ul>
+          <li><a (click)="scrollTo('inicio')">Inicio</a></li>
+          <li><a (click)="scrollTo('servicios')">Servicios</a></li>
+          <li><a (click)="scrollTo('como-funciona')">Cómo funciona</a></li>
+          <li><a (click)="scrollTo('testimonios')">Testimonios</a></li>
+          <li><a (click)="scrollTo('contacto')">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Contacto</h4>
+        <p>📍 Parque Chacabuco, Av. José María Moreno 1644, C1424 Cdad. Autónoma de Buenos Aires</p>
+        <a [href]="whatsappUrl" target="_blank" class="footer-wa">💬 Chateá por WhatsApp</a>
+        <p>✉️ info&#64;bluepet.com.ar</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Blue Pet. Todos los derechos reservados.</p>
+    </div>
+  </div>
+</footer>

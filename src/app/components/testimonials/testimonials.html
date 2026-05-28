@@ -1,0 +1,30 @@
+<section id="testimonios" class="test-section">
+  <div class="container">
+    <div class="text-center">
+      <h2 class="section-title">Blue Pet es genial</h2>
+      <p class="section-subtitle" style="margin:0 auto 48px;">
+        Check out a few of our customer stories
+      </p>
+    </div>
+
+    <div class="test-grid">
+      @for (t of testimonials; track t.name) {
+        <div class="test-card" [attr.data-accent]="t.accent">
+          <div class="test-stars">
+            @for (s of [1,2,3,4,5]; track s) {
+              <span class="star">★</span>
+            }
+          </div>
+          <p class="test-text">"{{ t.text }}"</p>
+          <div class="test-author">
+            <div class="test-avatar">{{ getInitials(t.name) }}</div>
+            <div>
+              <div class="test-name">{{ t.name }}</div>
+              <div class="test-role">{{ t.role }}</div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

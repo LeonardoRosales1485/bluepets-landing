@@ -1,0 +1,94 @@
+<section id="contacto" class="contact-section">
+  <div class="container">
+    <div class="text-center">
+      <h2 class="section-title">¿Tenés preguntas? Hablemos</h2>
+      <p class="section-subtitle" style="margin:0 auto 48px;">
+        Completá el formulario y te contactamos a la brevedad
+      </p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="info-card">
+          <span class="info-icon">📍</span>
+          <div>
+            <strong>Dirección</strong>
+            <p>Parque Chacabuco, Av. José María Moreno 1644, C1424 Cdad. Autónoma de Buenos Aires</p>
+          </div>
+        </div>
+
+        <a [href]="whatsappUrl" target="_blank" class="info-card whatsapp-card">
+          <span class="info-icon">💬</span>
+          <div>
+            <strong>WhatsApp</strong>
+            <p>Chateá con nosotros directamente</p>
+          </div>
+        </a>
+
+        <div class="info-card">
+          <span class="info-icon">✉️</span>
+          <div>
+            <strong>Email</strong>
+            <p>info&#64;bluepet.com.ar</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap">
+        @if (submitted()) {
+          <div class="success-msg">
+            <span class="success-icon">✅</span>
+            <h3>¡Mensaje enviado!</h3>
+            <p>Te contactaremos pronto.</p>
+          </div>
+        } @else {
+          <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form">
+            <div class="form-group">
+              <label for="nombre">Nombre *</label>
+              <input id="nombre" type="text" formControlName="nombre" placeholder="Tu nombre">
+              @if (contactForm.get('nombre')?.touched && contactForm.get('nombre')?.invalid) {
+                <span class="form-error">Ingresá tu nombre</span>
+              }
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input id="email" type="email" formControlName="email" placeholder="tu@email.com">
+              @if (contactForm.get('email')?.touched && contactForm.get('email')?.invalid) {
+                <span class="form-error">Ingresá un email válido</span>
+              }
+            </div>
+
+            <div class="form-group">
+              <label for="telefono">Teléfono (opcional)</label>
+              <input id="telefono" type="tel" formControlName="telefono" placeholder="+54 9 11 ...">
+            </div>
+
+            <div class="form-group">
+              <label for="tipo">Tipo de negocio *</label>
+              <select id="tipo" formControlName="tipoNegocio">
+                <option value="">Seleccioná una opción</option>
+                <option value="petshop">Petshop</option>
+                <option value="veterinaria">Veterinaria</option>
+                <option value="ambos">Ambos</option>
+              </select>
+              @if (contactForm.get('tipoNegocio')?.touched && contactForm.get('tipoNegocio')?.invalid) {
+                <span class="form-error">Seleccioná una opción</span>
+              }
+            </div>
+
+            <div class="form-group">
+              <label for="mensaje">Mensaje *</label>
+              <textarea id="mensaje" formControlName="mensaje" rows="4" placeholder="Contanos sobre tu negocio..."></textarea>
+              @if (contactForm.get('mensaje')?.touched && contactForm.get('mensaje')?.invalid) {
+                <span class="form-error">El mensaje debe tener al menos 10 caracteres</span>
+              }
+            </div>
+
+            <button type="submit" class="btn btn-primary submit-btn">Enviar mensaje →</button>
+          </form>
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+<section id="como-funciona" class="hiw-section">
+  <div class="container">
+    <div class="hiw-grid">
+      <div class="hiw-content">
+        <h2 class="section-title">Empezá con Blue Pet<br>en 3 simples pasos</h2>
+        <p class="section-subtitle">Registrate, configurá y empezá a usar</p>
+
+        <div class="hiw-steps">
+          @for (step of steps; track step.number; let i = $index) {
+            <div class="hiw-step">
+              <div class="step-number">{{ step.number }}</div>
+              <div class="step-body">
+                <h3>{{ step.title }}</h3>
+                <p>{{ step.description }}</p>
+              </div>
+              @if (i < steps.length - 1) {
+                <div class="step-line"></div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="hiw-visual">
+        <div class="hiw-illustration">
+          <div class="illust-circle ill-1">🐾</div>
+          <div class="illust-circle ill-2">📅</div>
+          <div class="illust-circle ill-3">💊</div>
+          <div class="illust-phone">
+            <div class="phone-mini-screen">
+              <div class="mini-bar"></div>
+              <div class="mini-card"></div>
+              <div class="mini-card short"></div>
+              <div class="mini-btn"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,243 @@
+.hero {
+  background: var(--color-yellow);
+  padding-top: 80px;
+  padding-bottom: 0;
+  position: relative;
+  overflow: hidden;
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.hero-content {
+  animation: fadeInUp 0.8s ease;
+}
+
+.hero-tag {
+  display: inline-block;
+  padding: 8px 20px;
+  border: 2px solid var(--color-pink);
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-pink);
+  margin-bottom: 24px;
+}
+
+.hero-content h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  color: var(--color-navy);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.hero-sub {
+  font-size: 1.15rem;
+  color: var(--color-gray-600);
+  max-width: 480px;
+  margin-bottom: 32px;
+  line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ── Phone Mockup ─────────────────────────────────── */
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  animation: fadeInUp 1s ease 0.2s both;
+}
+
+.phone-frame {
+  width: 280px;
+  background: var(--color-white);
+  border-radius: 32px;
+  padding: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+  position: relative;
+  z-index: 2;
+}
+
+.phone-screen {
+  background: var(--color-gray-100);
+  border-radius: 24px;
+  padding: 20px 16px;
+  min-height: 360px;
+}
+
+.phone-header {
+  text-align: center;
+  margin-bottom: 20px;
+
+  .phone-logo {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--color-navy);
+  }
+}
+
+.phone-card {
+  background: var(--color-white);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.phone-avatar {
+  width: 44px;
+  height: 44px;
+  background: var(--color-yellow-bright);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.phone-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-navy);
+}
+
+.phone-detail {
+  font-size: 0.75rem;
+  color: var(--color-gray-400);
+}
+
+.phone-btn {
+  background: var(--color-pink);
+  color: white;
+  text-align: center;
+  padding: 12px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+/* ── Decorative Elements ──────────────────────────── */
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  z-index: 1;
+
+  &.deco-1 {
+    width: 80px;
+    height: 80px;
+    background: var(--color-pink);
+    opacity: 0.2;
+    top: 10%;
+    right: 5%;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  &.deco-2 {
+    width: 50px;
+    height: 50px;
+    background: var(--color-teal);
+    opacity: 0.3;
+    bottom: 20%;
+    left: 5%;
+    animation: float 5s ease-in-out infinite 1s;
+  }
+}
+
+.deco-squiggle {
+  position: absolute;
+  font-size: 3rem;
+  color: var(--color-pink);
+  opacity: 0.4;
+  z-index: 1;
+
+  &.deco-3 {
+    top: 15%;
+    left: -5%;
+    animation: wiggle 3s ease-in-out infinite;
+  }
+}
+
+.deco-paw {
+  position: absolute;
+  font-size: 1.5rem;
+  z-index: 1;
+  opacity: 0.3;
+
+  &.deco-4 {
+    bottom: 30%;
+    right: 0;
+    animation: float 3.5s ease-in-out infinite 0.5s;
+  }
+
+  &.deco-5 {
+    top: 40%;
+    left: 0;
+    animation: float 4.5s ease-in-out infinite 1.5s;
+  }
+}
+
+/* ── Wave Divider ─────────────────────────────────── */
+.hero-wave {
+  margin-top: 60px;
+  line-height: 0;
+
+  svg {
+    width: 100%;
+    height: auto;
+    min-height: 80px;
+  }
+}
+
+/* ── Responsive ───────────────────────────────────── */
+@media (max-width: 768px) {
+  .hero {
+    padding-top: 40px;
+    min-height: auto;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .hero-sub {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-visual {
+    order: -1;
+  }
+
+  .phone-frame {
+    width: 240px;
+  }
+
+  .deco-squiggle, .deco-paw {
+    display: none;
+  }
+}

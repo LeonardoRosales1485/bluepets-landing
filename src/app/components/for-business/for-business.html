@@ -1,0 +1,28 @@
+<section class="fb-section">
+  <div class="container">
+    <div class="text-center">
+      <h2 class="section-title">Pensado para tu tipo de negocio</h2>
+      <p class="section-subtitle" style="margin:0 auto 48px;">
+        Ya seas petshop, clínica veterinaria o ambos, Blue Pet se adapta a vos
+      </p>
+    </div>
+
+    <div class="fb-grid">
+      @for (type of types; track type.title) {
+        <div class="fb-card" [attr.data-accent]="type.accent">
+          <div class="fb-accent-bar"></div>
+          <div class="fb-icon">{{ type.icon }}</div>
+          <h3>{{ type.title }}</h3>
+          <ul>
+            @for (feature of type.features; track feature) {
+              <li>
+                <span class="check">✓</span>
+                {{ feature }}
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+</section>

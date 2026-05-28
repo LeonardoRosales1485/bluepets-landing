@@ -1,0 +1,18 @@
+<section id="servicios" class="services-section">
+  <div class="container">
+    <div class="services-header text-center">
+      <h2 class="section-title">{{ title }}</h2>
+      <p class="section-subtitle" style="margin: 0 auto;">{{ subtitle }}</p>
+    </div>
+
+    <div class="services-grid">
+      @for (service of services; track service.title) {
+        <div class="service-card" [attr.data-color]="service.color">
+          <div class="service-icon">{{ service.icon }}</div>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

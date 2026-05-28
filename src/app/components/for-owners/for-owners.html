@@ -1,0 +1,21 @@
+<section class="fo-section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-tag" style="background:rgba(255,51,153,0.1);color:var(--color-pink);">🐶 Para los peludos y sus familias</span>
+      <h2 class="section-title">Y para los dueños de mascotas</h2>
+      <p class="section-subtitle" style="margin:0 auto 48px;">
+        Tus clientes también se benefician de Blue Pet
+      </p>
+    </div>
+
+    <div class="fo-grid">
+      @for (feature of features; track feature.title) {
+        <div class="fo-card" [attr.data-color]="feature.color">
+          <div class="fo-icon">{{ feature.icon }}</div>
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
